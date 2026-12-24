@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creator Tools</title>
+<meta name="claude:search" content="A free website of four tools for people who make videos: turn a video into MP3, shrink a video to 1080p, 720p or 360p, make it vertical 9:16 for Shorts and Reels, and resize a thumbnail. You pick a file and the work happens on your own phone or computer, with no upload. Coral and plum page with an illustrated drop area. Also called a video converter, video compressor or image resizer.">
+<meta name="description" content="Free tools for video creators: video to MP3, video compressor, vertical 9:16 video and thumbnail resizer. Your files never leave your device.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a16);--ink:light-dark(#2a0f1f,#ffeee6);--soft:light-dark(#ffe6dc,#38162b);--line:light-dark(#2a0f1f,#8d5f78);--field:light-dark(#ff6a4d,#b9331b);--onfield:light-dark(#2a0f1f,#fff);--card:light-dark(#fff,#2a0f1f);--sun:#ffd23f;--plum:#2a0f1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.band>*{max-width:1120px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5.5vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px}
+p{margin:8px 0 0;max-width:65ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--plum)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field);color:var(--onfield);padding-top:20px}
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(20px,4vw,44px)}
+.top b{font-size:19px;margin-right:auto}.top a{padding:10px 0}
+.bench{background:var(--card);color:var(--ink);border-radius:20px;margin-top:26px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--plum)}
+.tabs a{color:#fff;text-decoration:none;text-align:center;padding:14px 6px;font-weight:600;min-height:52px;line-height:1.25}
+.tabs a[aria-current]{background:var(--sun);color:var(--plum)}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.stage{background:var(--soft);display:grid;place-items:center;min-height:340px;padding:18px;position:relative}
+.drop{display:grid;justify-items:center;gap:14px;text-align:center;cursor:pointer;width:100%;padding:8px}
+.drop svg{width:min(100%,400px);height:auto}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.btn,.drop span{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:12px;border:0;background:var(--sun);color:var(--plum);font:600 17px Lexend,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.drop:focus-within span{outline:3px solid var(--ink);outline-offset:3px}
+.drag .stage{box-shadow:inset 0 0 0 4px var(--sun)}
+.view{width:100%;display:grid;justify-items:center;gap:12px}
+.frame{background:#000;border-radius:10px;overflow:hidden;max-width:100%}
+.frame>*{display:block;width:100%;height:100%}
+.view p{margin:0;font-size:14px;overflow-wrap:anywhere;text-align:center}
+.plain{background:none;border:0;color:inherit;font:600 15px Lexend,system-ui,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer;padding:0 10px}
+.side{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:18px}
+.side p{margin:6px 0 0;font-size:15px}
+fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;flex:1 1 auto;text-align:center;border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px;cursor:pointer;font-size:15px}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--sun);color:var(--plum);font-weight:600}
+.opts label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff6a4d}
+.btn{width:100%}.btn:disabled{opacity:.45;cursor:default}
+progress{width:100%;height:14px;accent-color:#ff6a4d}
+.tool{display:grid;gap:18px}
+#msg:empty{display:none}#msg{font-weight:600}
+.done{background:var(--soft);border-radius:12px;padding:16px;display:grid;gap:12px}
+@media(max-width:680px){.work{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:1fr 1fr}.stage{min-height:0}.top b{width:100%}.top a{font-size:15px}}
+</style>
+<header class="band hero" id="tools">
+  <nav class="top" aria-label="Site"><b>Creator Tools</b><a href="#how">How it works</a><a href="#sizes">Sizes</a><a href="#questions">Questions</a></nav>
+  <h1>Get your video ready to post</h1>
+  <p>Four free tools. No sign-up, no watermark, and your file never leaves your device.</p>
+
+  <main class="bench" id="bench">
+    <nav class="tabs" id="tabs" aria-label="Tools">
+      <a href="#mp3">Video to MP3</a><a href="#compress">Make smaller</a><a href="#vertical">Vertical 9:16</a><a href="#thumbnail">Thumbnail size</a>
+    </nav>
+    <div class="work">
+      <div class="stage">
+        <label class="drop" id="drop">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><clipPath id="sc"><rect x="20" y="24" width="360" height="192" rx="12"/></clipPath></defs>
+            <g clip-path="url(#sc)">
+              <path fill="url(#sky)" d="M0 0h400v240H0z"/><circle cx="214" cy="104" r="34" fill="#fff3c9"/>
+              <path fill="#e8637a" d="M0 150Q60 92 128 132T250 112t150 34v94H0z"/><path fill="#b13a68" d="M0 176q80-44 160-12t240-22v98H0z"/>
+              <path fill="#7a2356" d="M0 200q110-34 210-8t190-10v58H0z"/>
+              <path fill="#2a0f1f" d="M196 150c0-9 6-14 13-14s13 5 13 14-6 15-13 15-13-6-13-15zM184 216c0-30 8-46 25-46s25 16 25 46z"/><path stroke="#2a0f1f" stroke-width="8" stroke-linecap="round" fill="none" d="M228 180l22-26"/><rect x="243" y="132" width="13" height="24" rx="3" fill="#2a0f1f"/>
+              <path fill="#2a0f1f" fill-opacity=".5" d="M0 0h155v240H0zM263 0h137v240H263z"/>
+            </g>
+            <rect x="155" y="24" width="108" height="192" fill="none" stroke="#fff" stroke-width="3"/>
+            <path fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M155 48V24h24M239 24h24v24M263 192v24h-24M179 216h-24v-24"/>
+          </svg>
+          <span id="pick">Choose a video</span>
+          <small id="hint"></small>
+          <input type="file" id="file">
+        </label>
+        <div class="view" id="view" hidden>
+          <div class="frame" id="frame"></div>
+          <p id="about"></p>
+          <button class="plain" id="change" type="button">Choose another file</button>
+        </div>
+      </div>
+
+      <form class="side" id="form">
+        <div class="tool" data-tool="mp3">
+          <div><h2>Video to MP3</h2><p>Takes the sound out of a video and saves it as an MP3.</p></div>
+          <fieldset><legend>Sound quality</legend><div class="opts">
+            <label><input type="radio" name="kbps" id="k128" value="128">128 kbps</label>
+            <label><input type="radio" name="kbps" id="k192" value="192" checked>192 kbps</label>
+            <label><input type="radio" name="kbps" id="k320" value="320">320 kbps</label></div></fieldset>
+        </div>
+        <div class="tool" data-tool="compress" hidden>
+          <div><h2>Make a video smaller</h2><p>Good for WhatsApp, slow internet and full phones.</p></div>
+          <fieldset><legend>Picture size</legend><div class="opts">
+            <label><input type="radio" name="res" id="r1080" value="1080">1080p</label>
+            <label><input type="radio" name="res" id="r720" value="720" checked>720p</label>
+            <label><input type="radio" name="res" id="r360" value="360">360p</label></div></fieldset>
+          <fieldset><legend>What matters more</legend><div class="opts">
+            <label><input type="radio" name="care" id="cq" value="1" checked>Better picture</label>
+            <label><input type="radio" name="care" id="cs" value="0.5">Smaller file</label></div></fieldset>
+        </div>
+        <div class="tool" data-tool="vertical" hidden>
+          <div><h2>Vertical 9:16</h2><p>For YouTube Shorts, Instagram Reels and TikTok.</p></div>
+          <fieldset><legend>Output size</legend><div class="opts">
+            <label><input type="radio" name="vsize" id="v1080" value="1080" checked>1080 × 1920</label>
+            <label><input type="radio" name="vsize" id="v720" value="720">720 × 1280</label></div></fieldset>
+        </div>
+        <div class="tool" data-tool="thumbnail" hidden>
+          <div><h2>Thumbnail size</h2><p>Makes any picture the exact size a platform wants.</p></div>
+          <fieldset><legend>Output size</legend><div class="opts">
+            <label><input type="radio" name="tsize" id="t16" value="1280x720" checked>YouTube 1280 × 720</label>
+            <label><input type="radio" name="tsize" id="t9" value="1080x1920">Shorts, Reels 1080 × 1920</label>
+            <label><input type="radio" name="tsize" id="t1" value="1080x1080">Square 1080 × 1080</label></div></fieldset>
+        </div>
+        <div class="tool" id="fitting" hidden>
+          <fieldset><legend>If the shape doesn't match</legend><div class="opts">
+            <label><input type="radio" name="fit" id="fcover" value="cover" checked>Fill and crop</label>
+            <label><input type="radio" name="fit" id="fcontain" value="contain">Show all, black bars</label></div></fieldset>
+          <div id="posbox"><label class="lab" for="pos">Which part to keep</label><input type="range" id="pos" min="0" max="100" value="50"></div>
+        </div>
+
+        <button class="btn" id="go" disabled>Choose a file first</button>
+        <div id="busy" hidden><progress id="bar" max="1" value="0" aria-label="Progress"></progress><p id="pct"></p><button class="plain" id="stop" type="button">Cancel</button></div>
+        <p id="msg" role="status"></p>
+        <div class="done" id="done" hidden><div><b id="dname"></b><p id="dinfo"></p></div><a class="btn" id="save">Save to my device</a></div>
+      </form>
+    </div>
+  </main>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px;padding:0;list-style:none}
+.steps svg{height:84px;width:auto;display:block;margin-bottom:14px}
+@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}.steps svg{height:auto;width:84px;margin:0}}
+</style>
+<section class="band" id="how">
+  <h2>Everything happens on your phone or computer</h2>
+  <ol class="steps">
+    <li><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="20" y="4" width="44" height="76" rx="8" fill="#2a0f1f" stroke="#ff6a4d" stroke-width="2"/><rect x="25" y="12" width="34" height="58" rx="2" fill="#ffd98a"/><path d="M36 30l16 10-16 10z" fill="#b13a68"/></svg><div><h3>Choose your file</h3><p>Pick a video or picture that you made or are allowed to use.</p></div></li>
+    <li><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="4" y="16" width="76" height="52" rx="6" fill="#ff9a5a"/><path d="M4 56q24-22 42-6t34-8v20a6 6 0 01-6 6H10a6 6 0 01-6-6z" fill="#b13a68"/><rect x="28" y="16" width="29" height="52" fill="none" stroke="#ffd23f" stroke-width="5"/></svg><div><h3>Set the size or quality</h3><p>For vertical video and thumbnails, the picture shows what will be kept.</p></div></li>
+    <li><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 50v18a8 8 0 008 8h48a8 8 0 008-8V50" fill="none" stroke="#b13a68" stroke-width="8" stroke-linecap="round"/><path d="M42 8v42M24 34l18 18 18-18" fill="none" stroke="#ff6a4d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Save the new file</h3><p>Your original stays as it is. Keep the page open while a video is being made.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.sizes{background:var(--sun);color:var(--plum)}
+.shapes{display:grid;grid-template-columns:16fr 9fr 9fr;gap:clamp(12px,4vw,48px);align-items:end;margin-top:28px;max-width:900px!important;margin-inline:0!important}
+.shapes i{display:block;background:var(--plum);border-radius:8px;margin-bottom:10px}
+.shapes b{display:block;font-size:clamp(15px,2.4vw,22px);line-height:1.2}.shapes span{font-size:14px}
+.sizes .in{max-width:1120px;margin-inline:auto}
+</style>
+<section class="band sizes" id="sizes"><div class="in">
+  <h2>Three shapes cover almost every post</h2>
+  <div class="shapes">
+    <div><i style="aspect-ratio:16/9"></i><b>1280 × 720</b><span>YouTube video thumbnail</span></div>
+    <div><i style="aspect-ratio:9/16"></i><b>1080 × 1920</b><span>Shorts, Reels, TikTok, Stories</span></div>
+    <div><i style="aspect-ratio:1"></i><b>1080 × 1080</b><span>Square feed post</span></div>
+  </div>
+</div></section>
+
+<style>
+details{border-top:2px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{font-weight:600;font-size:18px;padding:14px 0;cursor:pointer}details p{margin:0 0 16px}
+.qs{margin-top:22px}footer{background:var(--plum);color:#fff;font-size:15px}
+</style>
+<section class="band" id="questions">
+  <h2>Questions</h2>
+  <div class="qs">
+    <details open><summary>Do you keep or see my files?</summary><p>No. The tools run inside your browser, so your video or picture is never uploaded. When you close the page, nothing is left behind except the file you saved.</p></details>
+    <details><summary>How long does it take?</summary><p>It depends on your device and the length of the video. MP3 and pictures are quick. A long video on an older phone can take several minutes, so try a short one first and keep the page open.</p></details>
+    <details><summary>Why won't my video open?</summary><p>The browser may not support its format. Update Chrome or Safari and try again. If it still fails, record or export the video as MP4 with H.264, which nearly every device can read.</p></details>
+    <details><summary>Can I paste a YouTube or Facebook link?</summary><p>No. These tools work on files you already have. To get your own YouTube video back, download it from YouTube Studio.</p></details>
+    <details><summary>Will making a video smaller spoil it?</summary><p>Some detail is lost each time a video is made smaller. 720p looks good on most phones. Keep your original so that you can always start again.</p></details>
+  </div>
+</section>
+<footer class="band"><div><b>Creator Tools</b><p>Use only files that you made or have permission to use.</p></div></footer>
+
+<script src="lib/mediabunny.js"></script>
+<script src="lib/mp3-encoder.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
